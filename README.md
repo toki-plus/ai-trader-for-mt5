@@ -14,12 +14,22 @@
 > 源码暂不公开。本仓库用于展示项目能力、技术方向和定制开发服务。
 
 <p align="center">
-  <a href="https://www.bilibili.com/" target="_blank">
+  <a href="https://jackedu.shop/index.html" target="_blank">
     <img src="./images/cover_mt5_workspace.png" alt="AI-Trader-For-MT5 运行演示" width="800"/>
   </a>
   <br>
   <em>AI-Trader-For-MT5 在 MetaTrader 5 多品种环境中的运行效果。</em>
 </p>
+
+---
+
+## 🔗 在线入口
+
+-   **[官方网站](https://jackedu.shop/index.html)**: 聚贤AI黄金眼产品入口，展示 AI 智能交易系统、实时信号、仓位计算和一键下单等核心能力。
+-   **[使用教程](https://jackedu.shop/tutorial.html)**: 从安装包解压、MT5 算法交易配置、启动器激活、MCP 服务连接到 EA 参数填写的完整上手流程。
+-   **[实时交易计划](https://jackedu.shop/plans.html)**: 授权用户可查看 AI 量化分析生成的实时/历史交易计划、信号状态和统计图表。
+
+> 交易计划与 AI 分析结果仅用于研究和教学参考，不构成投资建议。自动化交易具有风险，请自行评估并承担交易决策后果。
 
 ---
 

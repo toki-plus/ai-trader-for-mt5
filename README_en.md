@@ -14,12 +14,22 @@ This project is built for that kind of practical need: it does not promise magic
 > Source code is not publicly released. This repository is used to showcase project capabilities, technical direction, and custom development services.
 
 <p align="center">
-  <a href="https://www.bilibili.com/" target="_blank">
+  <a href="https://jackedu.shop/index.html" target="_blank">
     <img src="./images/cover_mt5_workspace.png" alt="AI-Trader-For-MT5 runtime demo" width="800"/>
   </a>
   <br>
   <em>AI-Trader-For-MT5 running inside a multi-symbol MetaTrader 5 workspace.</em>
 </p>
+
+---
+
+## 🔗 Online Resources
+
+-   **[Official Website](https://jackedu.shop/index.html)**: Product entry for JuXian AI Golden Eye, covering the AI trading system, real-time signals, position sizing, and one-click order workflow.
+-   **[Setup Tutorial](https://jackedu.shop/tutorial.html)**: Step-by-step guide for package setup, MT5 algo-trading permissions, launcher activation, MCP service connection, and EA parameter configuration.
+-   **[Live Trading Plans](https://jackedu.shop/plans.html)**: Authorized users can view AI-generated real-time and historical trading plans, signal status, and performance-style statistics.
+
+> Trading plans and AI analysis outputs are provided for research and educational reference only. They do not constitute investment advice. Automated trading involves risk, and all trading decisions remain your own responsibility.
 
 ---
 
