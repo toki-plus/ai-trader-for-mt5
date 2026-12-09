@@ -2,7 +2,9 @@
 
 [简体中文](./README.md) | [English](./README_en.md)
 
-面向 MetaTrader 5 的 AI 辅助交易研究与执行架构案例。
+AI Trader for MT5 是一份 MetaTrader 5（MT5）交易系统架构案例，展示如何分层处理行情、策略信号、风险校验、受控执行和复盘。
+
+想体验可下载的 MT5 工具，可以查看 [TokiQuantLab EA 模拟体验版](https://github.com/TokiQuantLab/toki-mt5-trading-assistant)。
 
 该方案探索如何将市场数据、策略规则、风险约束、交易状态和大模型分析组织为可追踪的工程流程。核心目标是提高研究、复盘和执行过程的结构化程度，而不是承诺交易收益。
 

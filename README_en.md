@@ -2,7 +2,9 @@
 
 [简体中文](./README.md) | [English](./README_en.md)
 
-An architecture case study for AI-assisted trading research and controlled execution on MetaTrader 5.
+AI Trader for MT5 documents a MetaTrader 5 architecture that separates market data, strategy signals, risk checks, controlled execution, and trade review.
+
+For a downloadable MT5 demo, see [TokiQuantLab EA](https://github.com/TokiQuantLab/toki-mt5-trading-assistant).
 
 The solution explores how market data, strategy rules, risk constraints, trading state, and LLM-assisted analysis can be organized into a traceable engineering workflow. Its purpose is to improve research, review, and execution discipline, not to promise trading performance.
 
