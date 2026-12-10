@@ -1,14 +1,32 @@
-# AI Trader for MT5
+# AI Trader for MT5 · 交易助手和 EA 架构案例
 
-[简体中文](./README.md) | [English](./README_en.md)
+[English](./README_en.md)
 
-AI Trader for MT5 是一份 MetaTrader 5（MT5）交易系统架构案例，展示如何分层处理行情、策略信号、风险校验、受控执行和复盘。
+从多品种工作区、图表操作面板和 EA 参数入手，看看 MT5 交易助手怎样把行情、策略信号、风险规则和复盘接起来。
 
-想体验可下载的 MT5 工具，可以查看 [TokiQuantLab EA 模拟体验版](https://github.com/TokiQuantLab/toki-mt5-trading-assistant)。
+这里公开架构说明和历史界面。可下载体验的 MT5 工具发布在 [TokiQuantLab EA](https://github.com/TokiQuantLab/toki-mt5-trading-assistant)。
 
-该方案探索如何将市场数据、策略规则、风险约束、交易状态和大模型分析组织为可追踪的工程流程。核心目标是提高研究、复盘和执行过程的结构化程度，而不是承诺交易收益。
+## 实际使用示例
 
-> 本仓库为公开技术案例，包含架构说明和界面示例，不包含完整实现代码。所有内容仅用于软件工程与量化研究，不构成投资建议。
+先看多个品种如何放在同一个交易工作区，再对照单品种面板，最后打开参数截图看哪些条件由交易者设置。
+
+## 界面与操作演示
+
+<p align="center">
+  <img src="./images/cover_mt5_workspace.png" alt="MT5 多品种运行工作区" width="800"/>
+  <br>
+  <em>MT5 多品种运行工作区：多个交易品种同时挂载 AI 交易助手，结合图表标记、挂单状态、账户信息和交易终端进行统一监控。</em>
+</p>
+<p align="center">
+  <img src="./images/cover_ai_trading_panel.png" alt="AI 交易助手面板" width="450"/>
+  <br>
+  <em>AI 交易助手面板：在 MT5 图表内展示实时买卖价、点差、AI 对话日志、快捷指令、账户余额、净值、盈亏和仓位信息。</em>
+</p>
+<p align="center">
+  <img src="./images/cover_ea_inputs.png" alt="EA 输入参数配置" width="800"/>
+  <br>
+  <em>EA 输入参数配置：支持配置 LLM API、MCP 服务、交易参数、通知邮箱、UI 面板，以及 EMA / MACD / RSI / ATR / 布林带 / KDJ / ADX 等指标参数。</em>
+</p>
 
 ## 问题背景
 
@@ -41,14 +59,14 @@ MT5 terminal
 
 ### MT5 与服务集成
 
-- **MetaTrader 5 Python 客户端封装**：对账户、行情、订单、持仓、历史成交等常用能力进行统一封装。
-- **MCP 工具服务架构**：将 MT5 能力封装为可被外部 AI Agent 或自动化流程调用的工具接口；FastAPI 服务层把交易查询与数据分析能力服务化。
+- <strong>MetaTrader 5 Python 客户端封装</strong>：对账户、行情、订单、持仓、历史成交等常用能力进行统一封装。
+- <strong>MCP 工具服务架构</strong>：将 MT5 能力封装为可被外部 AI Agent 或自动化流程调用的工具接口；FastAPI 服务层把交易查询与数据分析能力服务化。
 - 面向外部工具调用的 MCP / API 服务边界。
 - 桌面 GUI 启动器提供管理入口，配合配置、日志、授权与更新模块，降低部署和长期维护门槛。
 
 ### 策略与风险
 
-- **模块化 EA 架构**：策略逻辑、风控逻辑、信号处理、UI 面板、配置管理分模块拆分，便于维护和二次开发。
+- <strong>模块化 EA 架构</strong>：策略逻辑、风控逻辑、信号处理、UI 面板、配置管理分模块拆分，便于维护和二次开发。
 - 策略参数与规则配置；仓位支持固定手数、百分比风险、分批止盈、移动止损等常见模式。
 - **最大回撤控制**（按账户、策略或单品种设置）与**每日亏损限制**，避免异常行情或错误执行中损失持续扩大。
 - 交易过滤器可按点差、滑点、交易时段、品种状态等条件过滤；针对连接中断、下单失败、重复信号、订单状态异常建立保护。
@@ -56,9 +74,9 @@ MT5 terminal
 
 ### 信号生命周期与图表工具
 
-- **信号追踪系统**：对交易信号进行全生命周期管理，覆盖生成、更新、失效、执行和复盘。
-- **信号发布模块**：将策略信号输出到外部系统，为接入通知、看板或订阅系统预留接口。
-- **图表绘制工具**：在 MT5 图表中绘制关键价格区域、信号标记和辅助分析对象；自定义 UI 面板在终端内提供状态展示和操作入口。
+- <strong>信号追踪系统</strong>：对交易信号进行全生命周期管理，覆盖生成、更新、失效、执行和复盘。
+- <strong>信号发布模块</strong>：将策略信号输出到外部系统，为接入通知、看板或订阅系统预留接口。
+- <strong>图表绘制工具</strong>：在 MT5 图表中绘制关键价格区域、信号标记和辅助分析对象；自定义 UI 面板在终端内提供状态展示和操作入口。
 
 ### AI 辅助分析
 
@@ -72,24 +90,6 @@ MT5 terminal
 - 读取 MT5 历史订单和成交记录，生成结构化分析数据；可扩展为回测报告解析与参数优化结果对比。
 - 交易日志系统记录策略执行过程中的关键状态，便于定位问题。
 - 支持使用 pandas / numpy 对交易数据进行二次分析；可将交易历史、信号上下文和市场状态交给 AI 做总结与辅助诊断。
-
-## 📸 软件截图
-
-<p align="center">
-  <img src="./images/cover_mt5_workspace.png" alt="MT5 多品种运行工作区" width="800"/>
-  <br>
-  <em>MT5 多品种运行工作区：多个交易品种同时挂载 AI 交易助手，结合图表标记、挂单状态、账户信息和交易终端进行统一监控。</em>
-</p>
-<p align="center">
-  <img src="./images/cover_ai_trading_panel.png" alt="AI 交易助手面板" width="450"/>
-  <br>
-  <em>AI 交易助手面板：在 MT5 图表内展示实时买卖价、点差、AI 对话日志、快捷指令、账户余额、净值、盈亏和仓位信息。</em>
-</p>
-<p align="center">
-  <img src="./images/cover_ea_inputs.png" alt="EA 输入参数配置" width="800"/>
-  <br>
-  <em>EA 输入参数配置：支持配置 LLM API、MCP 服务、交易参数、通知邮箱、UI 面板，以及 EMA / MACD / RSI / ATR / 布林带 / KDJ / ADX 等指标参数。</em>
-</p>
 
 ## 当前状态
 
@@ -116,6 +116,9 @@ MT5 terminal
 - [AB-Video-Deduplicator](https://github.com/toki-plus/AB-Video-Deduplicator) — 基于高帧率抽帧混合的视频再创作实验工具
 - [netease-downloader](https://github.com/toki-plus/netease-downloader) — 网易云音乐下载桌面应用：扫码登录、下载队列、ID3 元数据写入
 
+## 收藏项目
+
+如果你正在设计 MT5 工具、交易面板或风控界面，可以 Star 这份案例备查。
 
 ## 金融与量化项目
 
@@ -123,3 +126,9 @@ MT5 terminal
 
 - [Toki Finance Daily · 财经日报](https://github.com/TokiQuantLab/toki-finance-daily) — 财经新闻、经济日历与市场数据，整理成日报长图和研究网页。
 - [TokiQuantLab EA · MT5 交易助手](https://github.com/TokiQuantLab/toki-mt5-trading-assistant) — 在 MT5 图表上绘图、分批挂单和管理仓位，提供模拟账户体验版。
+
+## 联系作者
+
+想交流 MetaTrader、交易工具或量化研究，可以扫码添加 TokiQuantLab 的微信。[查看其他联系方式](https://github.com/TokiQuantLab)
+
+<p><a href="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png" alt="TokiQuantLab 专用微信二维码，点击查看原图" width="220"></a></p>

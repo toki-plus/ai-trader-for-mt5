@@ -1,14 +1,32 @@
-# AI Trader for MT5
+# AI Trader for MT5 · A trading assistant architecture case study
 
-[简体中文](./README.md) | [English](./README_en.md)
+[简体中文](./README.md)
 
-AI Trader for MT5 documents a MetaTrader 5 architecture that separates market data, strategy signals, risk checks, controlled execution, and trade review.
+Explore how an MT5 trading assistant brings together market data, strategy signals, risk rules, and trade review. The case study includes a multi-symbol workspace, a chart panel, and EA settings.
 
-For a downloadable MT5 demo, see [TokiQuantLab EA](https://github.com/TokiQuantLab/toki-mt5-trading-assistant).
+This repository contains the architecture and historical interface screenshots. For a downloadable MT5 tool, see [TokiQuantLab EA](https://github.com/TokiQuantLab/toki-mt5-trading-assistant).
 
-The solution explores how market data, strategy rules, risk constraints, trading state, and LLM-assisted analysis can be organized into a traceable engineering workflow. Its purpose is to improve research, review, and execution discipline, not to promise trading performance.
+## Example workflow
 
-> This repository is a public technical case study. It contains architecture notes and interface examples, but not the complete implementation. The material is for software-engineering and quantitative-research purposes only and is not investment advice.
+Start with the multi-symbol workspace, then look at the controls for a single instrument. The EA input screenshot shows which settings traders can configure.
+
+## Screenshots and demo
+
+<p align="center">
+  <img src="./images/cover_mt5_workspace.png" alt="MT5 multi-symbol workspace" width="800"/>
+  <br>
+  <em>MT5 multi-symbol workspace: several symbols run the AI trading assistant side by side, with chart markers, pending-order state, account information, and the terminal monitored in one view.</em>
+</p>
+<p align="center">
+  <img src="./images/cover_ai_trading_panel.png" alt="AI trading assistant panel" width="450"/>
+  <br>
+  <em>AI trading assistant panel: live bid/ask, spread, AI conversation log, quick commands, balance, equity, P&amp;L, and position details inside the MT5 chart.</em>
+</p>
+<p align="center">
+  <img src="./images/cover_ea_inputs.png" alt="EA input parameters" width="800"/>
+  <br>
+  <em>EA input parameters: LLM API, MCP service, trading parameters, notification email, UI panel, and indicator settings for EMA / MACD / RSI / ATR / Bollinger Bands / KDJ / ADX.</em>
+</p>
 
 ## Problem Context
 
@@ -73,24 +91,6 @@ MT5 terminal
 - A trading log system records key execution states for easier debugging.
 - Secondary analysis with pandas / numpy; trade history, signal context, and market state can be handed to an AI for assisted summaries and diagnostics.
 
-## 📸 Screenshots
-
-<p align="center">
-  <img src="./images/cover_mt5_workspace.png" alt="MT5 multi-symbol workspace" width="800"/>
-  <br>
-  <em>MT5 multi-symbol workspace: several symbols run the AI trading assistant side by side, with chart markers, pending-order state, account information, and the terminal monitored in one view.</em>
-</p>
-<p align="center">
-  <img src="./images/cover_ai_trading_panel.png" alt="AI trading assistant panel" width="450"/>
-  <br>
-  <em>AI trading assistant panel: live bid/ask, spread, AI conversation log, quick commands, balance, equity, P&amp;L, and position details inside the MT5 chart.</em>
-</p>
-<p align="center">
-  <img src="./images/cover_ea_inputs.png" alt="EA input parameters" width="800"/>
-  <br>
-  <em>EA input parameters: LLM API, MCP service, trading parameters, notification email, UI panel, and indicator settings for EMA / MACD / RSI / ATR / Bollinger Bands / KDJ / ADX.</em>
-</p>
-
 ## Project Status
 
 This repository presents the problem decomposition, architecture, and interface prototype. The full implementation, service configuration, and deployment code are not public, so the repository should not be treated as a ready-to-run open-source trading system.
@@ -116,6 +116,9 @@ This project is for software-engineering and quantitative-research purposes only
 - [AB-Video-Deduplicator](https://github.com/toki-plus/AB-Video-Deduplicator) — Experimental video re-creation tool based on high-frame-rate blending
 - [netease-downloader](https://github.com/toki-plus/netease-downloader) — Netease Cloud Music desktop downloader: QR login, queue, ID3 tagging
 
+## Save this project
+
+Star the case study to keep it handy if you are designing an MT5 tool, chart panel, or risk interface.
 
 ## Finance and Quantitative Projects
 
@@ -123,3 +126,9 @@ I share my latest MT5 tools and market research at [TokiQuantLab](https://github
 
 - [Toki Finance Daily](https://github.com/TokiQuantLab/toki-finance-daily) — A daily market brief with financial news, economic events, and technical data.
 - [TokiQuantLab EA](https://github.com/TokiQuantLab/toki-mt5-trading-assistant) — An MT5 workspace for charting, batch orders, and position management, with a demo-account edition.
+
+## Contact Toki
+
+Scan the TokiQuantLab WeChat code to discuss MetaTrader, trading tools, or quantitative research. [More contact options](https://github.com/TokiQuantLab)
+
+<p><a href="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png" alt="TokiQuantLab WeChat QR code, open to view full size" width="220"></a></p>
