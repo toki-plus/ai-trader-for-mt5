@@ -118,6 +118,7 @@ MT5 图表 · MQL5 EA
 
 - 邮箱 · [toki.lai@outlook.com](mailto:toki.lai@outlook.com)
 - GitHub · [@toki-plus](https://github.com/toki-plus)
-- 微信 · 扫码联系，请注明项目名称和来意。
 
-<img src="https://raw.githubusercontent.com/toki-plus/ai-ttv-workflow/main/assets/images/wechat.png" alt="Toki 的微信联系二维码" width="180"/>
+如果你想进一步了解项目、有使用反馈，或希望探讨合作，欢迎扫描下方二维码联系我。
+
+<p><a href="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png" alt="TokiQuantLab 作者微信二维码，点击查看原图" width="220"></a></p>

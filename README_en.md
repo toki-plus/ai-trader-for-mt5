@@ -118,6 +118,7 @@ The original documentation and screenshots in this public case study are availab
 
 - Email · [toki.lai@outlook.com](mailto:toki.lai@outlook.com)
 - GitHub · [@toki-plus](https://github.com/toki-plus)
-- WeChat · Scan the code and include the project name and the reason for reaching out.
 
-<img src="https://raw.githubusercontent.com/toki-plus/ai-ttv-workflow/main/assets/images/wechat.png" alt="Toki’s WeChat contact QR code" width="180"/>
+Scan the WeChat QR code below if you’d like to learn more, share feedback, or discuss a collaboration.
+
+<p><a href="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png" alt="TokiQuantLab WeChat contact QR code, select to view full size" width="220"></a></p>
