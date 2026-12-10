@@ -1,75 +1,102 @@
 # AI Trader for MT5
 
-[简体中文](./README.md)
+[简体中文](./README.md) · [English](./README_en.md)
 
-AI Trader for MT5 is a prototype AI assistant embedded in a MetaTrader 5 chart. Ask questions beside the chart, request indicator analysis, draw support, resistance, or trend lines, and export conversations for review. With the companion MetaTrader MCP service running, the panel can also retrieve account and position information.
+An **AI trading assistant inside MetaTrader 5 charts**. Review market data, interpret indicators, annotate prices, query account state, and access trading tools from the chart panel. Export the conversation for later review.
 
-[Screenshots](#screenshots-and-demo) · [Walkthrough](#from-chart-questions-to-trade-review) · [Availability](#availability) · [Contact](#contact)
+> This is an early MT5 engineering case study from toki-plus. The public repository documents the architecture and interface. The full EA source, companion service, and runtime configuration are private.
 
-## Background
+**Contents** · [Who it is for](#background-and-audience) · [Features](#features) · [Workflow](#workflow) · [Screenshots](#screenshots) · [FAQ](#faq) · [Contact](#contact)
 
-Switching between charts, account records, and an AI chat makes it easy to lose track of which instrument and market context informed an answer. This prototype puts the conversation and drawing tools in MT5 and uses a separate service for account data and terminal actions. It gives you distinct places to review the analysis, the action the software permitted, and the terminal’s result.
+## Background and Audience
 
-## Who it is for
+A single chart review can involve reading several timeframes, interpreting indicators, marking prices, and checking open positions and pending orders. The evidence can end up scattered across charts, terminal windows, and chat notes. This project uses the active MT5 chart as the workspace and gives the model structured access to terminal data through a companion service.
 
-- Traders exploring how an AI assistant can analyze and annotate charts inside MT5.
-- Developers designing an MT5 panel who want to see how the terminal, the model, and account tools can work together.
-- Readers looking for a tool to try can download the [TokiQuantLab EA demo edition](https://github.com/TokiQuantLab/toki-mt5-trading-assistant).
+| Audience | What it helps with |
+| --- | --- |
+| Active MT5 users | Review prices, spreads, indicators, and account state on the chart, with analysis and annotations close at hand |
+| Strategy researchers and reviewers | Run common analyses, export the conversation, and revisit the decision alongside order and deal history |
+| EA and integration developers | Study how an MQL5 panel, Python service, MCP tools, model requests, and trade events fit together |
 
-## Example workflow
+## Highlights and Positioning
 
-While reviewing an instrument, request indicator analysis on the current chart, then use the support, resistance, or trend-line tools to mark the result. Check existing exposure through the companion service when it matters to the analysis. Later, compare the chart annotations and exported conversation with the terminal records to see what the system proposed and what actually happened.
+- **Analysis stays on the chart.** Support and resistance, trend lines, and Fibonacci levels can become native MT5 objects on the active symbol.
+- **The model can request data.** The chart supplies context and MCP tools expose market, account, and historical data, reducing manual copying.
+- **Trading actions have explicit prerequisites.** Quick execution actions require a session-level risk acknowledgement. Pending-order entry also checks for a validated plan.
+- **Review has a tangible output.** Save the conversation as TXT and Markdown for archiving and annotation.
 
-## Screenshots and demo
+| Workflow | Best suited to |
+| --- | --- |
+| [Native MT5 chart and indicators](https://www.metatrader5.com/en/terminal/help/charts_analysis/indicators) | Reading indicator values, inspecting price action, and configuring chart views |
+| General-purpose AI chat | Interpreting information supplied by the user, discussing reasoning, or organizing notes |
+| **AI Trader for MT5** | Adding explanations and annotations to an MT5 chart, requesting terminal data, and exporting the review in one workflow |
 
-<p align="center">
-  <img src="./images/cover_mt5_workspace.png" alt="MT5 multi-symbol workspace" width="800"/>
-  <br>
-  <em>MT5 multi-symbol workspace: several symbols run the AI trading assistant side by side, with chart markers, pending-order state, account information, and the terminal monitored in one view.</em>
-</p>
-<p align="center">
-  <img src="./images/cover_ai_trading_panel.png" alt="AI trading assistant panel" width="450"/>
-  <br>
-  <em>AI trading assistant panel: live bid/ask, spread, AI conversation log, quick commands, balance, equity, P&amp;L, and position details inside the MT5 chart.</em>
-</p>
-<p align="center">
-  <img src="./images/cover_ea_inputs.png" alt="EA input parameters" width="800"/>
-  <br>
-  <em>EA input parameters: LLM API, MCP service, trading parameters, notification email, UI panel, and indicator settings for EMA / MACD / RSI / ATR / Bollinger Bands / KDJ / ADX.</em>
-</p>
+## Features
 
-## From chart questions to trade review
+| Area | What it covers | Inputs and results |
+| --- | --- | --- |
+| Chart-side market panel | Bid, ask, spread, balance, equity, and profit or loss | Updates with market activity after the EA is attached |
+| Multi-turn AI chat | Free-form questions and quick analysis commands with conversation context | Requires a model connection. Answers appear in the panel and can be cleared or exported |
+| Indicator and timeframe analysis | Candles and indicators including EMA, MACD, RSI, ATR, Bollinger Bands, Stochastic, and ADX. Some analyses read multiple timeframes | Requires sufficient data for the symbol and timeframes |
+| Drawing and candle patterns | Support and resistance, trend lines, Fibonacci, inside bars, pin bars, and engulfing patterns, plus intraday and trend analysis | User-triggered, with chart objects and explanations when successful. Drawings can be cleared |
+| Account and order queries | Account information, positions, pending orders, historical orders and deals, symbol details, and candles | Reads data through the companion MCP service |
+| Trading and sizing tools | Buy and sell actions, moving stops toward breakeven, closing positions, and clearing pending orders. The service also exposes order modification and risk-based lot estimation | Subject to session acknowledgement, valid inputs, and terminal and service permissions |
+| Export and notification | Local chat export and manual email delivery in the release branch | Export requires a conversation. Email also requires a configured recipient |
+| Internal testing | Scheduled flows, publishing validated entry signals, and tracking execution and final state | Scheduled execution starts disabled. It must be enabled explicitly and meet market and state conditions. Failed signal updates can be retried |
 
-### Chart panel and model connection
+## Workflow
 
-The reference implementation loads as an EA on the chosen symbol chart. Configure the model connection in the EA inputs and allow the relevant addresses in MT5’s WebRequest settings. Enter questions in the chat or use the shortcuts for indicators, support and resistance, and trend lines. Text appears in the conversation and drawing analyses can add chart annotations.
+If you already have a runnable build and the companion service, follow this sequence.
 
-### Accounts, positions, and terminal actions
-
-The companion MetaTrader MCP service has a separate desktop window. After the EA connects, the panel can use the account, position, and trading tools. A connection failure appears in the panel, where you can reconnect after checking the service.
-
-Trading buttons require acknowledgement of the risk notice in the current EA session. A pending entry also requires a validated trade plan. Review the plan, tool response, and terminal order record as separate steps.
-
-### Conversation export and build differences
-
-Export writes timestamped `.txt` and `.md` files under the terminal’s `MQL5/Files` folder. The model client retries some temporary failures. The panel shows MCP connection errors.
-
-The historical source has two build branches. The release branch uses the relevant panel button to send email when a recipient and conversation are available. The internal test branch uses that button for scheduled trading, which starts disabled. Signal publication is also an internal test feature, attempted only for certain validated entry analyses.
+1. **Prepare the chart.** Open the desired symbol and timeframe in MT5 and attach the AI Trading Assistant EA.
+2. **Connect a model.** Enter the service address, model name, and credentials. Allow the required service addresses in MT5 WebRequest settings.
+3. **Connect terminal tools.** Start the companion MCP service as needed and configure its address in the EA. The panel shows connection status and provides a reconnect button.
+4. **Run an analysis.** Start with an indicator review, support and resistance, or a trend line. A sample research prompt is “Summarize where the indicators disagree and mark the main price zones on this chart.”
+5. **Review and save.** Inspect the annotations alongside the explanation. Export writes `MQL5/Files/ChatExport_<timestamp>.txt` and a matching `.md` file.
 
 ## Architecture
 
-| Part | Responsibility |
-| --- | --- |
-| MT5 chart and EA | Provide the conversation, chart annotations, configuration, and action responses. |
-| Model client | Send questions and market context, return analysis, and retry some temporary errors. |
-| MetaTrader MCP service | Provide account, position, and terminal action tools. |
-| Trade plans and logs | Check prerequisites before execution and record what happened for review. |
+```text
+MT5 chart · MQL5 EA
+├─ Candles, indicators, and chart objects
+├─ Panel, conversation context, and export
+├─ Model service → explanations and drawing instructions
+└─ MCP / FastAPI → Python MetaTrader 5 interface
+   └─ Market, account, positions, orders, and history
+```
 
-## Availability
+Model requests, tool calls, and chart drawing are handled separately. Truncated model responses, invalid tool calls, and missing arguments can stop the affected step. The client retries certain transient errors, rate limits, and gateway failures. A periodic check can resend failed status updates for registered signals.
 
-This repository presents the earlier application and its workflow. The description was checked against a historical source copy. Screenshots may reflect different builds. The current downloadable tool is available in the [TokiQuantLab EA repository](https://github.com/TokiQuantLab/toki-mt5-trading-assistant).
+## Screenshots
 
-Evaluate comparable trading tools on a demo account first, where you can inspect their signals, risk checks, and execution feedback.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/toki-plus/ai-trader-for-mt5/main/images/cover_mt5_workspace.png" alt="MT5 multi-symbol workspace" width="800"/>
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/toki-plus/ai-trader-for-mt5/main/images/cover_ai_trading_panel.png" alt="AI trading assistant chart panel" width="420"/>
+  <img src="https://raw.githubusercontent.com/toki-plus/ai-trader-for-mt5/main/images/cover_ea_inputs.png" alt="EA input parameters" width="420"/>
+</p>
+
+## Public Availability
+
+This repository is a standalone case study for the earlier AI Trader for MT5 project. It documents the interface, architecture, and original workflow. No EA download, complete source code, or companion service is available from this repository.
+
+## FAQ
+
+- **How do I try it?** The public repository explains the design and interaction flow. Running it requires the EA, a working model service, and the companion MCP service where applicable.
+- **Why did it fail to connect or draw?** Check the model and MCP connection states separately. The panel reports failed requests, insufficient data, or missing drawing instructions when those conditions are detected.
+- **Is scheduled trading in the release build?** The release branch uses the corresponding button for manual email delivery. Scheduled execution and entry-signal publishing are internal test features.
+- **Can I trade on the model output alone?** Model results may be inaccurate or outdated. This is a software engineering and quantitative research project. The analysis is not investment advice. Execution flows should be evaluated in a controlled demo environment first.
+
+## ⚠️ Risk Notice and Disclaimer
+
+This project is for software-engineering and quantitative-research purposes only. It is not investment advice, and it does not offer profit guarantees, managed trading, or fund custody.
+
+- LLM output can be incorrect, outdated, or inconsistent.
+- Backtests and historical results do not predict future performance.
+- Automated trading involves high risk and requires extensive validation in demo and controlled environments.
+- Users remain responsible for all trading decisions and outcomes. The author accepts no liability for any direct or indirect loss arising from the use of this repository's content.
 
 ## 📂 More Projects
 
@@ -83,19 +110,14 @@ Evaluate comparable trading tools on a demo account first, where you can inspect
 - [AB-Video-Deduplicator](https://github.com/toki-plus/AB-Video-Deduplicator) — Experimental video re-creation tool based on high-frame-rate blending
 - [netease-downloader](https://github.com/toki-plus/netease-downloader) — Netease Cloud Music desktop downloader: QR login, queue, ID3 tagging
 
-## Finance and Quantitative Projects
+## License
 
-I share my latest MT5 tools and market research at [TokiQuantLab](https://github.com/TokiQuantLab).
-
-- [Toki Finance Daily](https://github.com/TokiQuantLab/toki-finance-daily) — A daily market brief with financial news, economic events, and technical data.
-- [TokiQuantLab EA](https://github.com/TokiQuantLab/toki-mt5-trading-assistant) — An MT5 workspace for charting, batch orders, and position management, with a demo-account edition.
+The proposed MIT license covers the original documentation and screenshots in the public case study. The full implementation, runtime configuration, and separately distributed binaries are outside its scope.
 
 ## Contact
 
-If you’re interested in this project, consider giving it a star. Your support encourages me to keep improving it.
+- Email · [toki.lai@outlook.com](mailto:toki.lai@outlook.com)
+- GitHub · [@toki-plus](https://github.com/toki-plus)
+- WeChat · Scan the code and include the project name and the reason for reaching out.
 
-Scan the WeChat QR code below if you’d like to learn more, share feedback, or discuss a collaboration.
-
-<p><a href="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png" alt="TokiQuantLab WeChat QR code, open to view full size" width="220"></a></p>
-
-[More contact options](https://github.com/TokiQuantLab)
+<img src="https://raw.githubusercontent.com/toki-plus/ai-ttv-workflow/main/assets/images/wechat.png" alt="Toki’s WeChat contact QR code" width="180"/>
