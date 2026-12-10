@@ -116,10 +116,6 @@ This project is for software-engineering and quantitative-research purposes only
 - [AB-Video-Deduplicator](https://github.com/toki-plus/AB-Video-Deduplicator) — Experimental video re-creation tool based on high-frame-rate blending
 - [netease-downloader](https://github.com/toki-plus/netease-downloader) — Netease Cloud Music desktop downloader: QR login, queue, ID3 tagging
 
-## Save this project
-
-Star the case study to keep it handy if you are designing an MT5 tool, chart panel, or risk interface.
-
 ## Finance and Quantitative Projects
 
 I share my latest MT5 tools and market research at [TokiQuantLab](https://github.com/TokiQuantLab).
@@ -127,8 +123,10 @@ I share my latest MT5 tools and market research at [TokiQuantLab](https://github
 - [Toki Finance Daily](https://github.com/TokiQuantLab/toki-finance-daily) — A daily market brief with financial news, economic events, and technical data.
 - [TokiQuantLab EA](https://github.com/TokiQuantLab/toki-mt5-trading-assistant) — An MT5 workspace for charting, batch orders, and position management, with a demo-account edition.
 
-## Contact Toki
+## Get in touch
 
-Scan the TokiQuantLab WeChat code to discuss MetaTrader, trading tools, or quantitative research. [More contact options](https://github.com/TokiQuantLab)
+If you found this case study helpful, I’d appreciate a star. You can also reach me on WeChat to talk about MT5 tools, risk controls, or reviewing trades.
+
+My WeChat code is below. You’ll also find my email and other ways to reach me on the [TokiQuantLab profile](https://github.com/TokiQuantLab).
 
 <p><a href="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png" alt="TokiQuantLab WeChat QR code, open to view full size" width="220"></a></p>

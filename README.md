@@ -116,10 +116,6 @@ MT5 terminal
 - [AB-Video-Deduplicator](https://github.com/toki-plus/AB-Video-Deduplicator) — 基于高帧率抽帧混合的视频再创作实验工具
 - [netease-downloader](https://github.com/toki-plus/netease-downloader) — 网易云音乐下载桌面应用：扫码登录、下载队列、ID3 元数据写入
 
-## 收藏项目
-
-如果你正在设计 MT5 工具、交易面板或风控界面，可以 Star 这份案例备查。
-
 ## 金融与量化项目
 
 如果你还想了解我做的 MT5 交易工具和市场研究，可以查看我在 [TokiQuantLab](https://github.com/TokiQuantLab) 发布的项目。
@@ -127,8 +123,10 @@ MT5 terminal
 - [Toki Finance Daily · 财经日报](https://github.com/TokiQuantLab/toki-finance-daily) — 财经新闻、经济日历与市场数据，整理成日报长图和研究网页。
 - [TokiQuantLab EA · MT5 交易助手](https://github.com/TokiQuantLab/toki-mt5-trading-assistant) — 在 MT5 图表上绘图、分批挂单和管理仓位，提供模拟账户体验版。
 
-## 联系作者
+## 联系我
 
-想交流 MetaTrader、交易工具或量化研究，可以扫码添加 TokiQuantLab 的微信。[查看其他联系方式](https://github.com/TokiQuantLab)
+如果这个案例对你有参考价值，欢迎点个 Star。你对 MT5 面板、风控或交易复盘有什么想法，也可以直接微信找我聊。
+
+微信二维码在下面。也可以从 [TokiQuantLab 主页](https://github.com/TokiQuantLab) 找到邮箱和其他联系方式。
 
 <p><a href="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png" alt="TokiQuantLab 专用微信二维码，点击查看原图" width="220"></a></p>
