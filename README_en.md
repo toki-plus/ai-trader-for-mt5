@@ -1,14 +1,24 @@
-# AI Trader for MT5 · A trading assistant architecture case study
+# AI Trader for MT5
 
 [简体中文](./README.md)
 
-Explore how an MT5 trading assistant brings together market data, strategy signals, risk rules, and trade review. The case study includes a multi-symbol workspace, a chart panel, and EA settings.
+AI Trader for MT5 is a prototype AI assistant embedded in a MetaTrader 5 chart. Ask questions beside the chart, request indicator analysis, draw support, resistance, or trend lines, and export conversations for review. With the companion MetaTrader MCP service running, the panel can also retrieve account and position information.
 
-This repository contains the architecture and historical interface screenshots. For a downloadable MT5 tool, see [TokiQuantLab EA](https://github.com/TokiQuantLab/toki-mt5-trading-assistant).
+[Screenshots](#screenshots-and-demo) · [Walkthrough](#from-chart-questions-to-trade-review) · [Availability](#availability) · [Contact](#contact)
+
+## Background
+
+Switching between charts, account records, and an AI chat makes it easy to lose track of which instrument and market context informed an answer. This prototype puts the conversation and drawing tools in MT5 and uses a separate service for account data and terminal actions. It gives you distinct places to review the analysis, the action the software permitted, and the terminal’s result.
+
+## Who it is for
+
+- Traders exploring how an AI assistant can analyze and annotate charts inside MT5.
+- Developers designing an MT5 panel who want to see how the terminal, the model, and account tools can work together.
+- Readers looking for a tool to try can download the [TokiQuantLab EA demo edition](https://github.com/TokiQuantLab/toki-mt5-trading-assistant).
 
 ## Example workflow
 
-Start with the multi-symbol workspace, then look at the controls for a single instrument. The EA input screenshot shows which settings traders can configure.
+While reviewing an instrument, request indicator analysis on the current chart, then use the support, resistance, or trend-line tools to mark the result. Check existing exposure through the companion service when it matters to the analysis. Later, compare the chart annotations and exported conversation with the terminal records to see what the system proposed and what actually happened.
 
 ## Screenshots and demo
 
@@ -28,81 +38,38 @@ Start with the multi-symbol workspace, then look at the controls for a single in
   <em>EA input parameters: LLM API, MCP service, trading parameters, notification email, UI panel, and indicator settings for EMA / MACD / RSI / ATR / Bollinger Bands / KDJ / ADX.</em>
 </p>
 
-## Problem Context
+## From chart questions to trade review
 
-Automated trading systems combine market data, strategy logic, order state, risk controls, exception handling, and review records. Allowing an LLM to issue trading instructions directly can create incomplete context, untraceable output, and ineffective risk boundaries.
+### Chart panel and model connection
 
-This design places AI in a constrained analysis layer and uses deterministic tools, rules, and risk modules to control data access and execution.
+The reference implementation loads as an EA on the chosen symbol chart. Configure the model connection in the EA inputs and allow the relevant addresses in MT5’s WebRequest settings. Enter questions in the chat or use the shortcuts for indicators, support and resistance, and trend lines. Text appears in the conversation and drawing analyses can add chart annotations.
 
-## Design Goals
+### Accounts, positions, and terminal actions
 
-- Manage market, account, position, signal, and historical data consistently
-- Convert strategy and risk constraints into executable configuration
-- Provide structured and auditable context for AI-assisted analysis
-- Separate research, signals, execution, and post-trade review
-- Protect against disconnects, duplicate signals, and order-state exceptions
+The companion MetaTrader MCP service has a separate desktop window. After the EA connects, the panel can use the account, position, and trading tools. A connection failure appears in the panel, where you can reconnect after checking the service.
 
-## Reference Architecture
+Trading buttons require acknowledgement of the risk notice in the current EA session. A pending entry also requires a validated trade plan. Review the plan, tool response, and terminal order record as separate steps.
 
-```text
-MT5 terminal
-    <-> Python integration layer
-        -> Market and account tools
-        -> Strategy and risk rules
-        -> AI-assisted analysis
-        -> Signal lifecycle
-        -> Controlled execution
-        -> Logs and review data
-```
+### Conversation export and build differences
 
-## Main Modules
+Export writes timestamped `.txt` and `.md` files under the terminal’s `MQL5/Files` folder. The model client retries some temporary failures. The panel shows MCP connection errors.
 
-### MT5 and Service Integration
+The historical source has two build branches. The release branch uses the relevant panel button to send email when a recipient and conversation are available. The internal test branch uses that button for scheduled trading, which starts disabled. Signal publication is also an internal test feature, attempted only for certain validated entry analyses.
 
-- **MetaTrader 5 Python client wrapper**: unifies account, market data, order, position, deal-history, and order-history operations.
-- **MCP-style tool server architecture**: exposes MT5 capabilities as tool interfaces for external AI agents or automation workflows; a FastAPI service layer turns trading queries and data analysis into service endpoints.
-- MCP and API boundaries for external tool calls.
-- A desktop GUI launcher provides the management entry point; together with configuration, logging, licensing, and update modules, it lowers the friction of deployment and long-term maintenance.
+## Architecture
 
-### Strategy and Risk
+| Part | Responsibility |
+| --- | --- |
+| MT5 chart and EA | Provide the conversation, chart annotations, configuration, and action responses. |
+| Model client | Send questions and market context, return analysis, and retry some temporary errors. |
+| MetaTrader MCP service | Provide account, position, and terminal action tools. |
+| Trade plans and logs | Check prerequisites before execution and record what happened for review. |
 
-- **Modular EA architecture**: strategy logic, risk logic, signal handling, UI panel, and configuration management are separated for easier maintenance and extension.
-- Strategy parameters and rule configuration; position sizing supports fixed lot, percentage risk, partial take-profit, and trailing-stop patterns.
-- **Maximum drawdown control** (account-, strategy-, or symbol-level) and a **daily loss limit** to prevent loss expansion during abnormal markets or execution errors.
-- Trade filters by spread, slippage, trading session, and symbol status; protection against connection interruption, order failure, duplicate signals, and abnormal order states.
-- Signal creation, update, expiry, and execution-state management.
+## Availability
 
-### Signal Lifecycle and Chart Tools
+This repository presents the earlier application and its workflow. The description was checked against a historical source copy. Screenshots may reflect different builds. The current downloadable tool is available in the [TokiQuantLab EA repository](https://github.com/TokiQuantLab/toki-mt5-trading-assistant).
 
-- **Signal tracking system**: manages the full lifecycle of trading signals — generation, update, expiration, execution, and review.
-- **Signal publishing module**: outputs strategy signals to external systems, leaving room for notification, dashboard, or subscription integrations.
-- **Chart drawing tools**: draw key price zones, signal markers, and analysis objects directly on MT5 charts; a custom UI panel provides status display and control entries inside the terminal.
-
-### AI-Assisted Analysis
-
-- Assemble market, account, and strategy context: account information, positions, signals, history, and chart state are managed consistently to avoid decisions on incomplete information.
-- Convert trading discipline, risk rules, execution preferences, and analysis procedures into reusable prompts and configuration modules.
-- Produce research observations or candidate plans within explicit rules; preserve analysis inputs, outputs, and state transitions for review.
-- Keep model output separate from final execution authority.
-
-### Trading Research and Review
-
-- Read MT5 historical orders and deals into structured analysis data; extensible to backtest-report parsing and optimization-result comparison.
-- A trading log system records key execution states for easier debugging.
-- Secondary analysis with pandas / numpy; trade history, signal context, and market state can be handed to an AI for assisted summaries and diagnostics.
-
-## Project Status
-
-This repository presents the problem decomposition, architecture, and interface prototype. The full implementation, service configuration, and deployment code are not public, so the repository should not be treated as a ready-to-run open-source trading system.
-
-## ⚠️ Risk Notice and Disclaimer
-
-This project is for software-engineering and quantitative-research purposes only. It is not investment advice, and it does not offer profit guarantees, managed trading, or fund custody.
-
-- LLM output can be incorrect, outdated, or inconsistent.
-- Backtests and historical results do not predict future performance.
-- Automated trading involves high risk and requires extensive validation in demo and controlled environments.
-- Users remain responsible for all trading decisions and outcomes. The author accepts no liability for any direct or indirect loss arising from the use of this repository's content.
+Evaluate comparable trading tools on a demo account first, where you can inspect their signals, risk checks, and execution feedback.
 
 ## 📂 More Projects
 
