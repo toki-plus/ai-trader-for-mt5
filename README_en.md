@@ -112,7 +112,7 @@ This project is for software-engineering and quantitative-research purposes only
 
 ## License
 
-The proposed MIT license covers the original documentation and screenshots in the public case study. The full implementation, runtime configuration, and separately distributed binaries are outside its scope.
+The original documentation and screenshots in this public case study are available under the [MIT License](./LICENSE). See [NOTICE.md](./NOTICE.md) for the scope.
 
 ## Contact
 
